@@ -1,4 +1,4 @@
-import controller.AppManager;
+import controller.TicketManager;
 
 public class Main{
     public static void main(String[] args) {
@@ -7,8 +7,8 @@ public class Main{
         System.out.println("    Welcome to the ticketing system.    ");
         System.out.println("========================================");
         System.out.println();
-        AppManager.accountMenu();
-        
+        // AppManager.accountMenu();
+        TicketManager.importClosedTickets();
 
         // Sample closed tickets
         // ArrayList<Ticket> tickets = new ArrayList<Ticket>();

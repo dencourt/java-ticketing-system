@@ -1,6 +1,9 @@
 package controller;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Scanner;
 import model.Ticket;
 import model.TicketHistory;
 
@@ -43,21 +46,12 @@ public class TicketManager {
         System.out.println();
         String confirmation = Validation.validateYesNo();
 
-        String id = "ID-" + ticketCounter;
-
         if (confirmation.equals("y")) {
             LocalDateTime date = LocalDateTime.now();
             String status = "Open";
-            Ticket newTicket = new Ticket(id, title, category, priority, description, date, user, status);
-            tickets.add(newTicket);
-            addHistoryUpdate(newTicket, status, date, "Ticket created.");
-            ticketCounter++;
+            submitNewTicket(title, category, priority, description, date, user, status);
 
             System.out.println("Thank you. Your ticket has been submitted successfully.");
-            System.out.println();
-
-            viewTicket(newTicket);
-
             System.out.println("A member of the support team will review your case and get in touch within the next 48 hours.");
             System.out.println();
         } else if (confirmation.equals("n")) {
@@ -66,13 +60,26 @@ public class TicketManager {
         }
     }
 
+    public static void submitNewTicket(String title, String category, String priority, String description, LocalDateTime date, String user, String status) {
+        Ticket newTicket = new Ticket("ID-" + ticketCounter, title, category, priority, description, date, user, status);
+        tickets.add(newTicket);
+        addHistoryUpdate(newTicket, "Open", date, "Ticket created.");
+        ticketCounter++;
+        //System.out.println(newTicket.toString());
+    }
+
+    public static void updateTicket(Ticket ticket, String status, LocalDateTime date, String comment) {
+        ticket.setStatus(status);
+        addHistoryUpdate(ticket, status, date, comment);
+    }
+
     public static void addHistoryUpdate(Ticket ticket, String status, LocalDateTime date, String comment) {
         TicketHistory history = new TicketHistory(status, date, comment);
-        ticket.ticketHistory.add(history);
+        ticket.getTicketHistory().add(history);
     }
 
     public static void viewTicket(Ticket ticket) {
-        System.out.println("Here are the ticket details for Ticket: " + ticket.id);
+        System.out.println("Here are the ticket details for Ticket: " + ticket.getID());
         System.out.println();
         System.out.println(ticket.toString());
         viewTicketHistory(ticket);
@@ -81,8 +88,8 @@ public class TicketManager {
     public static void viewTicketHistory(Ticket ticket) {
         System.out.println("Ticket history: ");
         System.out.println();
-        for (int i = 0; i < ticket.ticketHistory.size(); i++) {
-            System.out.println(ticket.ticketHistory.get(i).toString());
+        for (int i = 0; i < ticket.getTicketHistory().size(); i++) {
+            System.out.println(ticket.getTicketHistory().get(i).toString());
         }
     }
 
@@ -91,5 +98,35 @@ public class TicketManager {
         System.out.println();
         System.out.println("There are currently no open tickets");
     }
+
+    public static String[] splitString(String data, String delimiter) {
+        String[] array = data.split(delimiter);
+        return array;
+    }    
     
+    public static void importClosedTickets() {
+        File file = new File("/workspaces/java-ticketing-system/data/closed_tickets.txt");
+        String data = "";
+        try (Scanner scanner = new Scanner(file)) {
+            while (scanner.hasNextLine()) { 
+                data = data + scanner.nextLine();
+            }
+        } catch (FileNotFoundException ex) {
+            System.out.println("Error: File not found.");
+        }
+
+        String[] sampleTickets = splitString(data, "#");
+
+        for (int i = 0; i < sampleTickets.length; i++) {
+            String[] ticketData = splitString(sampleTickets[i], "\\~");
+            submitNewTicket(ticketData[1], ticketData[2], ticketData[3], ticketData[4], LocalDateTime.parse(ticketData[5]), ticketData[6], "Open");
+
+
+            String[] historyData = splitString(ticketData[8], "\\$");
+            for (int j = 0; j < historyData.length; j++) {
+                String[] historyDetails = splitString(historyData[j], ";");
+                updateTicket(tickets.get(tickets.size() - 1), historyDetails[0], LocalDateTime.parse(historyDetails[1]), historyDetails[2]);
+            }
+        }
+    }
 }
