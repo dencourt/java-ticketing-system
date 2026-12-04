@@ -20,12 +20,12 @@ public class UserManager {
         } else {
             String user = userAccounts[userChoice - 1];
             System.out.println("Login successful.");
+            System.out.println("Welcome " + user);
             userMainMenu(user);
         }
     }
 
     public static void userMainMenu(String user) {
-        System.out.println("Welcome " + user);
         System.out.println();
         System.out.println("Please select an option from the menu:");
         System.out.println("1. Create a new ticket");
@@ -40,7 +40,7 @@ public class UserManager {
                 TicketManager.createNewTicket(user);
                 break;
             case 2:
-                System.out.println(">>>Call view my tickets method");
+                TicketManager.viewUserTickers(user);
                 break;
             case 3:
                 userLogin();

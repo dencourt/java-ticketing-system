@@ -49,7 +49,7 @@ Software~
 Low~
 My computer keeps getting really hot and loud and then freezing. I received an email yesterday telling me my antivirus software had expired, so I installed the new version but it seems to have not worked properly because now I keep having this freezing problem.~
 2026-12-03T11:13:00~
-Cath~
+Cathy~
 Closed~
 In Progress;2026-12-03T11:42:00;Contacted user to gather more information about the issue$
 In Progress;2026-12-03T13:03:00;Reviewed device and checked newly installed software file "free_ram_final_FINAL.exe"$
