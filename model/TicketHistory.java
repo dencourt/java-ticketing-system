@@ -16,7 +16,7 @@ public class TicketHistory {
     }
 
     public String toString() {
-        return "[" + date.format(dateFormat) + "] " + status + " - " + comment + "\n";
+        return "[" + date.format(dateFormat) + "] " + status + " - " + comment;
     } 
 
     

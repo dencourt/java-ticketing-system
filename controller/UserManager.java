@@ -2,10 +2,9 @@ package controller;
 
 public class UserManager {
     public static void userLogin() {
+        AppManager.displayTitle("USER LOGIN");
         String[] userAccounts = {"Abby", "Bert", "Cathy", "Darren", "Edith"};
         int exitInt = userAccounts.length + 1;
-
-        System.out.println("Please select your account:");
 
         for (int i = 0; i < userAccounts.length; i++) {
             System.out.println((i + 1) + ". " + userAccounts[i]);
@@ -19,15 +18,12 @@ public class UserManager {
             AppManager.accountMenu();
         } else {
             String user = userAccounts[userChoice - 1];
-            System.out.println("Login successful.");
-            System.out.println("Welcome " + user);
             userMainMenu(user);
         }
     }
 
     public static void userMainMenu(String user) {
-        System.out.println();
-        System.out.println("Please select an option from the menu:");
+        AppManager.displayTitle("WELCOME " + user.toUpperCase());
         System.out.println("1. Create a new ticket");
         System.out.println("2. View my tickets");
         System.out.println("3. Logout");

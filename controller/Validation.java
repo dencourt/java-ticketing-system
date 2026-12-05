@@ -30,7 +30,8 @@ public class Validation {
         String input;
 
         do {
-            System.out.print(prompt +": ");
+            System.out.println(prompt +":");
+            System.out.print("> ");
             input = scanner.nextLine();
             System.out.println();
 
@@ -42,11 +43,11 @@ public class Validation {
         return input;
     }
 
-    public static String validateYesNo() {
+    public static String validateYesNo(String prompt) {
         String input;
 
         do {
-            System.out.print("Enter choice: ");
+            System.out.print(prompt + " (Y/N): ");
             input = scanner.nextLine();
             System.out.println();
             input = input.toLowerCase();
@@ -90,6 +91,12 @@ public class Validation {
             }
         }
         return false;
+    }
+
+    public static void pressToContinue() {
+        System.out.print("Press any key to continue...");
+        scanner.nextLine();
+        System.out.println();
     }
     
 }

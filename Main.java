@@ -1,16 +1,16 @@
 import controller.AppManager;
 import controller.TicketManager;
+import controller.Validation;
 
 public class Main{
     public static void main(String[] args) {
-        // Welcome message
-        System.out.println("========================================");
-        System.out.println("    Welcome to the ticketing system.    ");
-        System.out.println("========================================");
+        AppManager.displayTitle("WELCOME TO THE TICKING SYSTEM");
+        System.out.println("A project by Courtney Mir");
         System.out.println();
+        Validation.pressToContinue();
 
         TicketManager.importClosedTickets();
-        AppManager.accountMenu();
 
+        AppManager.accountMenu();
     }
 }

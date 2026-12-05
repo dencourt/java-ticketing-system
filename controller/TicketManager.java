@@ -15,39 +15,29 @@ public class TicketManager {
         String[] categories = {"Hardware", "Software", "Network", "Account"};
         String[] priorities = {"Low", "Medium", "High", "Critical"};
 
-        System.out.println("Create a new ticket.");
         String confirmation = "y";
 
         do {
-            System.out.println("Please provide a clear title for your issue.");
-            System.out.println();
-    
+            AppManager.displayTitle("CREATE NEW TICKET");
             String title = Validation.validateString("Title");
     
-            System.out.println("Please select a category for your issue.");
-    
+            System.out.println("Category:");
             for (int i = 0; i < categories.length; i++) {
                 System.out.println((i + 1) + ". " + categories[i]);
             }
-    
             System.out.println();
             String category = categories[(Validation.validateInt(1, categories.length) - 1)];
     
-            System.out.println("Please select a priority for your issue.");
+            System.out.println("Priority:");
             for (int i = 0; i < priorities.length; i++) {
                 System.out.println((i + 1) + ". " + priorities[i]);
             }
-    
             System.out.println();
             String priority = priorities[(Validation.validateInt(1, priorities.length) - 1)];
             
-            System.out.println("Please provide a detailed description of your issue.");
-            System.out.println();
             String description = Validation.validateString("Description");
     
-            System.out.print("Confirm submission? (Y/N)");
-            System.out.println();
-            confirmation = Validation.validateYesNo();
+            confirmation = Validation.validateYesNo("Confirm submission?");
     
             if (confirmation.equals("y")) {
                 LocalDateTime date = LocalDateTime.now();
@@ -57,9 +47,7 @@ public class TicketManager {
                 System.out.println("Thank you. Your ticket has been submitted successfully.");
                 System.out.println("A member of the support team will review your case and get in touch within the next 48 hours.");
                 System.out.println();
-                System.out.println("Submit another ticket? (Y/N)");
-                System.out.println();
-                confirmation = Validation.validateYesNo();
+                confirmation = Validation.validateYesNo("Submit another ticket?");
 
             } else if (confirmation.equals("n")) {
                 System.out.println("Ticket creation cancelled.");
@@ -117,6 +105,10 @@ public class TicketManager {
             UserManager.userMainMenu(user);
         } else {
             int exitInt = userTickets.size() + 1;
+            
+            ////////////////////////////////////////
+            //TESTING
+            System.out.println("EXIT INT: " + exitInt);
             int userChoice;
             String userConfirmation = "y";
 
@@ -129,24 +121,26 @@ public class TicketManager {
                 }
                 System.out.println((exitInt) + ". Return to user menu");
                 System.out.println();
+                
+                //System.out.println("USER CHOICE BEFORE: " + userChoice);
 
                 userChoice = Validation.validateInt(1, exitInt);
+
+                System.out.println("USER CHOICE AFTER: " + userChoice);
 
                 if (!(userChoice == exitInt)) {
                     viewTicket(userTickets.get(userChoice - 1));
                     System.out.println();
 
-                    if (userTickets.size() > 1){
-                        System.out.println("View another ticket? (Y/N)");
-                        userConfirmation = Validation.validateYesNo();
-                    }
+                    // if (userTickets.size() > 1){
+                    //     System.out.println("View another ticket? (Y/N)");
+                    //     userConfirmation = Validation.validateYesNo();
+                    // }
                 }
-            } while (!(userChoice == exitInt) || !(userConfirmation.equals("n")));
+            } while (userChoice != exitInt);
 
             UserManager.userMainMenu(user);
         }
-
-
     }
 
     public static void viewTicketSummary() {
