@@ -1,6 +1,5 @@
 package controller;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 
 
@@ -60,7 +59,7 @@ public class Validation {
         return input;
     }
 
-    public static boolean checkPassword(String password) {
+    public static boolean verifyPassword(String password) {
         String input;
         int passwordAttempts = 5;
         
@@ -81,20 +80,8 @@ public class Validation {
         return false;
     }
 
-
-    // Checks if username already exits in programme
-    public static boolean checkUsername(String username, ArrayList<String> accounts) {
-        username = username.toLowerCase();
-        for (int i = 0; i < accounts.size(); i++) {
-            if (username.equals(accounts.get(i))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static void pressToContinue() {
-        System.out.print("Press any key to continue...");
+    public static void pressAnyKeyPrompt(String prompt) {
+        System.out.print("Press any key to " + prompt + "...");
         scanner.nextLine();
         System.out.println();
     }

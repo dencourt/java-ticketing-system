@@ -3,7 +3,7 @@ package controller;
 public class UserManager {
     public static void userLogin() {
         AppManager.displayTitle("USER LOGIN");
-        String[] userAccounts = {"Abby", "Bert", "Cathy", "Darren", "Edith"};
+        String[] userAccounts = {"Abby", "Bert", "Cathy", "Darren"};
         int exitInt = userAccounts.length + 1;
 
         for (int i = 0; i < userAccounts.length; i++) {
@@ -39,7 +39,7 @@ public class UserManager {
                 TicketManager.viewUserTickers(user);
                 break;
             case 3:
-                userLogin();
+                AppManager.accountMenu();
         }
     } 
 }

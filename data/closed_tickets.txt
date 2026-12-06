@@ -4,10 +4,10 @@ Hardware~
 Critical~
 My computer crashed this afternoon and I lost all of my work!! The blue screen of death showed up unexpectedly when I was on a call and it made a loud beep and restarted. All of the important work I was doing is now lost. I need it fixing urgently and my work retreived ASAP~
 2026-12-01T10:04:00~
-Bert~
+Abby~
 Closed~
 In Progress;2026-12-01T10:47:00;Contacted user to gather more information about the issue$
-In Progress;2026-12-01T11:20:00;Reviewed device and checked event logs which showed 46 tabs open in Google Chrome$
+In Progress;2026-12-01T11:20:00;Reviewed device and checked logs which showed 46 tabs open in browser$
 Resolved;2026-12-01T12:24:00;Recovered file "Shopping List.doc", confirmed stability and notified user$
 Closed;2026-12-02T09:32:00;User confirmed the issue is resolved and closed ticket
 
@@ -18,13 +18,13 @@ Account~
 High~
 I have a problem with my microphone not working. When I'm in a teams call, no one can hear me even if I shout out loud can you hear me can you hear me? But they can't. It's broken. I need a new laptop please for video calls.~
 2026-12-01T15:46:00~
-Edith~
+Cathy~
 Closed~
 In Progress;2026-12-01T16:12:00;Contacted user to review audio settings$
 In Progress;2026-12-01T16:27:00;Reviewed Teams settings and found user microphone muted$
 Resolved;2026-12-01T16:28:00;Changed settings to have mic on by default and notified user$
 In Progress;2026-12-02T13:05:00;User reported the issue occured again during a meeting$
-In Progress;2026-12-02T13:17:00;Further investigaton carried out which showed mic had been disabled for meeting participants$
+In Progress;2026-12-02T13:17:00;Reviewed Teams settings which showed mic had been disabled for meeting participants$
 Resolved;2026-12-02T13:21:00;Notified user and explained issue$
 Closed;2026-12-03T10:34:00;User confirmed microphone working and closed ticket
 
@@ -35,7 +35,7 @@ Hardware~
 High~
 TheSpacebarOnMyLaptopIsNotWorkingIhavebeenTryingToSeeifSomethingisstuckUnderButIcan'tGetunderThekeys.~
 2026-12-02T11:13:00~
-Bert~
+Darren~
 Closed~
 In Progress;2026-12-02T11:58:00;Contacted user to arrange inspection of device$
 In Progress;2026-12-02T12:12:00;Reviewed keyboard and found jammed spacebar$
@@ -49,7 +49,7 @@ Software~
 Low~
 My computer keeps getting really hot and loud and then freezing. I received an email yesterday telling me my antivirus software had expired, so I installed the new version but it seems to have not worked properly because now I keep having this freezing problem.~
 2026-12-03T11:13:00~
-Cathy~
+Bert~
 Closed~
 In Progress;2026-12-03T11:42:00;Contacted user to gather more information about the issue$
 In Progress;2026-12-03T13:03:00;Reviewed device and checked newly installed software file "free_ram_final_FINAL.exe"$
@@ -63,8 +63,8 @@ Network~
 Critical~
 A virus has gotten my computer. Someone called crissys iphone is on my wifi and there isn't anyone called Chrissy in the office. Help I'm scared, resolve this quickly before it takes my paperwork and identity!~
 2026-12-04T07:37:00~
-Edith~
+Cathy~
 Closed~
 In Progress;2026-12-04T08:30:00;Contacted user to review Wi-Fi settings$
 Resolved;2026-12-04T09:26:00;Reviewed available networks, confirmed connections and notified user$
-Closed;2026-12-05T08:04:00;User confirmed the issue is resolved and closed ticket    
+Closed;2026-12-05T08:04:00;User confirmed the issue is resolved and closed ticket

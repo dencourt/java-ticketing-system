@@ -7,7 +7,7 @@ public class Main{
         AppManager.displayTitle("WELCOME TO THE TICKING SYSTEM");
         System.out.println("A project by Courtney Mir");
         System.out.println();
-        Validation.pressToContinue();
+        Validation.pressAnyKeyPrompt("begin");
 
         TicketManager.importClosedTickets();
 

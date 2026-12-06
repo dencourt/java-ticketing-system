@@ -29,7 +29,7 @@ public class Ticket {
     }
 
     public String toString() {
-        return "Ticket ID: " + id + "\nTitle: " + title + "\nCategory: " + category + "\nPriority: " + priority + "\nDescription: " + description + "\nDate Created: " + dateCreated.format(dateFormat) + "\nCreated By: " + createdBy + "\nStatus: " + status + "\n";
+        return "Status:   " + status + "\nUser:     " + createdBy + "\nCategory: " + category + "\nPriority: " + priority + "\nCreated:  " + dateCreated.format(dateFormat) + "\n\nTitle: " + title + "\n\nDescription: " + description + "\n";
     }
 
     public String getID() {
